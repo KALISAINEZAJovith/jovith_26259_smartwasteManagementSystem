@@ -1,0 +1,96 @@
+<mxfile host="app.diagrams.net">
+  <diagram name="Page-1" id="oBEb2MSWSJsguw-GD_gm">
+    <mxGraphModel dx="2565" dy="973" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1654" pageHeight="1169" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="W99m4othWx3JuI22HB3x-1" parent="1" style="shape=table;tableRender=collapsed;childLayout=tableLayout;startSize=40;collapsible=0;recursiveResize=0;expand=0;fontSize=16;" value="SMART WASTE | COLLECTION FLOW" vertex="1">
+          <mxGeometry height="400" width="400" x="-80" y="330" as="geometry" />
+        </mxCell>
+        <mxCell id="W99m4othWx3JuI22HB3x-2" parent="W99m4othWx3JuI22HB3x-1" style="shape=tableRow;horizontal=0;swimlaneHead=0;swimlaneBody=0;strokeColor=inherit;dropTarget=0;fontStyle=0;fillColor=none;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;startSize=40;collapsible=0;recursiveResize=0;expand=0;fontSize=16;" value="SENSOR" vertex="1">
+          <mxGeometry height="120" width="400" y="40" as="geometry" />
+        </mxCell>
+        <mxCell id="W99m4othWx3JuI22HB3x-3" parent="W99m4othWx3JuI22HB3x-2" style="swimlane;swimlaneHead=0;swimlaneBody=0;fontStyle=0;strokeColor=inherit;connectable=0;fillColor=none;startSize=40;collapsible=0;recursiveResize=0;expand=0;fontSize=16;" value="1 MONITOR" vertex="1">
+          <mxGeometry height="120" width="120" x="40" as="geometry">
+            <mxRectangle height="120" width="120" as="alternateBounds" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="W99m4othWx3JuI22HB3x-14" parent="W99m4othWx3JuI22HB3x-3" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;rounded=0;" value="◯ START → Read bin sensors" vertex="1">
+          <mxGeometry height="30" width="60" x="30" y="70" as="geometry" />
+        </mxCell>
+        <mxCell id="W99m4othWx3JuI22HB3x-4" parent="W99m4othWx3JuI22HB3x-2" style="swimlane;swimlaneHead=0;swimlaneBody=0;fontStyle=0;strokeColor=inherit;connectable=0;fillColor=none;startSize=40;collapsible=0;recursiveResize=0;expand=0;fontSize=16;" value="2 DISPATCH" vertex="1">
+          <mxGeometry height="120" width="120" x="160" as="geometry">
+            <mxRectangle height="120" width="120" as="alternateBounds" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="W99m4othWx3JuI22HB3x-17" parent="W99m4othWx3JuI22HB3x-4" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;rounded=0;" value="◇ Full?&lt;div&gt;N: monitor / Y: alert&lt;/div&gt;" vertex="1">
+          <mxGeometry height="30" width="60" x="20" y="65" as="geometry" />
+        </mxCell>
+        <mxCell id="W99m4othWx3JuI22HB3x-5" parent="W99m4othWx3JuI22HB3x-2" style="swimlane;swimlaneHead=0;swimlaneBody=0;fontStyle=0;strokeColor=inherit;connectable=0;fillColor=none;startSize=40;collapsible=0;recursiveResize=0;expand=0;fontSize=16;" value="3 CLOSE" vertex="1">
+          <mxGeometry height="120" width="120" x="280" as="geometry">
+            <mxRectangle height="120" width="120" as="alternateBounds" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="W99m4othWx3JuI22HB3x-6" parent="W99m4othWx3JuI22HB3x-1" style="shape=tableRow;horizontal=0;swimlaneHead=0;swimlaneBody=0;strokeColor=inherit;dropTarget=0;fontStyle=0;fillColor=none;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;startSize=40;collapsible=0;recursiveResize=0;expand=0;fontSize=16;" value="SYSTEM" vertex="1">
+          <mxGeometry height="120" width="400" y="160" as="geometry" />
+        </mxCell>
+        <mxCell id="W99m4othWx3JuI22HB3x-7" parent="W99m4othWx3JuI22HB3x-6" style="swimlane;swimlaneHead=0;swimlaneBody=0;fontStyle=0;connectable=0;strokeColor=inherit;fillColor=none;startSize=0;collapsible=0;recursiveResize=0;expand=0;fontSize=16;" value="" vertex="1">
+          <mxGeometry height="120" width="120" x="40" as="geometry">
+            <mxRectangle height="120" width="120" as="alternateBounds" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="W99m4othWx3JuI22HB3x-15" parent="W99m4othWx3JuI22HB3x-7" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;rounded=0;" value="CREATE reading&lt;div&gt;◇ Valid?&lt;/div&gt;&lt;div&gt;N: ticket / Y: limit&lt;/div&gt;" vertex="1">
+          <mxGeometry height="30" width="60" x="30" y="50" as="geometry" />
+        </mxCell>
+        <mxCell id="W99m4othWx3JuI22HB3x-8" parent="W99m4othWx3JuI22HB3x-6" style="swimlane;swimlaneHead=0;swimlaneBody=0;fontStyle=0;connectable=0;strokeColor=inherit;fillColor=none;startSize=0;collapsible=0;recursiveResize=0;expand=0;fontSize=16;" value="" vertex="1">
+          <mxGeometry height="120" width="120" x="160" as="geometry">
+            <mxRectangle height="120" width="120" as="alternateBounds" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="W99m4othWx3JuI22HB3x-24" edge="1" parent="W99m4othWx3JuI22HB3x-8" source="W99m4othWx3JuI22HB3x-17" style="edgeStyle=none;curved=1;rounded=0;curveGeometry=1;orthogonalLoop=1;jettySize=auto;html=1;exitX=0.5;exitY=1;exitDx=0;exitDy=0;fontSize=12;defaultLabelBackgroundColor=page;labelPadding=0 4;startSize=8;endSize=8;">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="50.230769230769056" y="10" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="W99m4othWx3JuI22HB3x-9" parent="W99m4othWx3JuI22HB3x-6" style="swimlane;swimlaneHead=0;swimlaneBody=0;fontStyle=0;connectable=0;strokeColor=inherit;fillColor=none;startSize=0;collapsible=0;recursiveResize=0;expand=0;fontSize=16;" value="" vertex="1">
+          <mxGeometry height="120" width="120" x="280" as="geometry">
+            <mxRectangle height="120" width="120" as="alternateBounds" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="W99m4othWx3JuI22HB3x-19" parent="W99m4othWx3JuI22HB3x-9" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;rounded=0;" value="UPDATE bin EMPTY&lt;div&gt;ARCHIVE old data&lt;/div&gt;&lt;div&gt;◎ END&lt;/div&gt;" vertex="1">
+          <mxGeometry height="30" width="60" x="20" y="-10" as="geometry" />
+        </mxCell>
+        <mxCell id="W99m4othWx3JuI22HB3x-10" parent="W99m4othWx3JuI22HB3x-1" style="shape=tableRow;horizontal=0;swimlaneHead=0;swimlaneBody=0;strokeColor=inherit;dropTarget=0;fontStyle=0;fillColor=none;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;startSize=40;collapsible=0;recursiveResize=0;expand=0;fontSize=16;" value="OPERATIONS" vertex="1">
+          <mxGeometry height="120" width="400" y="280" as="geometry" />
+        </mxCell>
+        <mxCell id="W99m4othWx3JuI22HB3x-11" parent="W99m4othWx3JuI22HB3x-10" style="swimlane;swimlaneHead=0;swimlaneBody=0;fontStyle=0;connectable=0;strokeColor=inherit;fillColor=none;startSize=0;collapsible=0;recursiveResize=0;expand=0;fontSize=16;" value="" vertex="1">
+          <mxGeometry height="120" width="120" x="40" as="geometry">
+            <mxRectangle height="120" width="120" as="alternateBounds" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="W99m4othWx3JuI22HB3x-16" parent="W99m4othWx3JuI22HB3x-11" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;rounded=0;" value="Resident: report overflow&lt;div&gt;CREATE case&lt;/div&gt;" vertex="1">
+          <mxGeometry height="30" width="60" x="30" y="40" as="geometry" />
+        </mxCell>
+        <mxCell id="W99m4othWx3JuI22HB3x-12" parent="W99m4othWx3JuI22HB3x-10" style="swimlane;swimlaneHead=0;swimlaneBody=0;fontStyle=0;connectable=0;strokeColor=inherit;fillColor=none;startSize=0;collapsible=0;recursiveResize=0;expand=0;fontSize=16;" value="" vertex="1">
+          <mxGeometry height="120" width="120" x="160" as="geometry">
+            <mxRectangle height="120" width="120" as="alternateBounds" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="W99m4othWx3JuI22HB3x-18" parent="W99m4othWx3JuI22HB3x-12" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;rounded=0;" value="RETRIEVE crew&lt;div&gt;CREATE route&lt;/div&gt;&lt;div&gt;◇ Access?&lt;/div&gt;&lt;div&gt;N: replan / Y: collect&lt;/div&gt;" vertex="1">
+          <mxGeometry height="30" width="60" x="20" y="40" as="geometry" />
+        </mxCell>
+        <mxCell id="W99m4othWx3JuI22HB3x-13" parent="W99m4othWx3JuI22HB3x-10" style="swimlane;swimlaneHead=0;swimlaneBody=0;fontStyle=0;connectable=0;strokeColor=inherit;fillColor=none;startSize=0;collapsible=0;recursiveResize=0;expand=0;fontSize=16;" value="" vertex="1">
+          <mxGeometry height="120" width="120" x="280" as="geometry">
+            <mxRectangle height="120" width="120" as="alternateBounds" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="W99m4othWx3JuI22HB3x-20" parent="W99m4othWx3JuI22HB3x-13" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;rounded=0;" value="CREATE pickup + disposal&lt;div&gt;Site confirms&lt;/div&gt;&lt;div&gt;Manager views KPIs&lt;/div&gt;" vertex="1">
+          <mxGeometry height="30" width="60" x="20" y="50" as="geometry" />
+        </mxCell>
+        <mxCell id="W99m4othWx3JuI22HB3x-25" edge="1" parent="W99m4othWx3JuI22HB3x-1" source="W99m4othWx3JuI22HB3x-18" style="edgeStyle=none;curved=1;rounded=0;curveGeometry=1;orthogonalLoop=1;jettySize=auto;html=1;fontSize=12;defaultLabelBackgroundColor=page;labelPadding=0 4;startSize=8;endSize=8;" target="W99m4othWx3JuI22HB3x-17" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

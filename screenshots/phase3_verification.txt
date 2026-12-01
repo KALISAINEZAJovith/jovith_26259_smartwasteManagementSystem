@@ -1,0 +1,32 @@
+Phase III Oracle verification record
+Student: KALISA INEZA Jovith
+Student ID: 26259
+Group: C
+Project: Smart Waste Management System
+PDB: C_26259_JOVITH_SMARTWASTE_DB
+Admin user: JOVITH_ADMIN
+EM Express port: 5559
+Oracle version: 21.3.0.0.0
+
+Connection checks
+- Initial database: ORCLPDB
+- Initial NLS character set: AL32UTF8
+- Initial database mode: READ WRITE
+- Initial archive log mode: NOARCHIVELOG
+- Target PDB before creation: did not exist
+
+Creation attempt
+- PDB creation with FILE_NAME_CONVERT succeeded.
+- Oracle reported: "Pluggable database C_26259_JOVITH_SMARTWASTE_DB created."
+- PDB query after creation:
+  PDB_NAME = C_26259_JOVITH_SMARTWASTE_DB
+  STATUS = NEW
+  OPEN_MODE = MOUNTED
+
+Pending action
+The available SYSTEM account could create the PDB but lacked the privilege to open it.
+Ask a local SYSDBA or instructor to run:
+  ALTER PLUGGABLE DATABASE c_26259_jovith_smartwaste_db OPEN;
+  ALTER PLUGGABLE DATABASE c_26259_jovith_smartwaste_db SAVE STATE;
+
+Do not enable ARCHIVELOG on the shared lab server.
