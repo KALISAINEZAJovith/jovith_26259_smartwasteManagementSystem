@@ -1,0 +1,21 @@
+# Final Submission Checklist
+
+- [x] Phase I process explanation and editable draw.io diagram source are prepared.
+- [x] Phase I published diagram link is public to anyone with the link.
+- [x] Phase II raw dataset is preserved unchanged and contains 2,532 records.
+- [x] Phase II dataset card reports source, licence, size, date, missing values, duplicates and quality findings.
+- [x] Phase II normalization, logical ERD and data dictionary are prepared.
+- [x] Phase III PDB name, admin user, tablespaces and EM Express port are documented.
+- [x] Phase III scripts contain the student name, ID, group C and project name.
+- [x] Phase IV DDL, constraints, indexes, views, staging, cleaning and loading scripts are prepared.
+- [x] Phase IV ERD, source file and data dictionary are prepared.
+- [x] Constraint, cascade, validation and query test scripts are prepared.
+- [ ] Oracle PDB opened and tablespace evidence generated with the student's PDB name.
+- [ ] SQL*Loader raw import run successfully.
+- [ ] All DDL and DML scripts run in the student's PDB.
+- [ ] Constraint violation evidence captured.
+- [ ] Cascade, set-null and no-action evidence captured.
+- [ ] Views queried and test query outputs captured.
+- [ ] DBMS_SCHEDULER innovation job enabled only after confirming the PDB and threshold.
+- [ ] Screenshots show PDB name and date/time where possible.
+- [ ] Repository is pushed before the announced deadline.

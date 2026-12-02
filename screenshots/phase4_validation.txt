@@ -1,0 +1,28 @@
+Phase IV validation record
+Student: KALISA INEZA Jovith
+Student ID: 26259
+Group: C
+Project: Smart Waste Management System
+PDB: C_26259_JOVITH_SMARTWASTE_DB
+
+Raw source
+- 2,532 rows
+- 142 countries
+- 2001–2024
+- Raw file: data/raw/panel_country_year.csv
+
+Deliverable status
+- DDL scripts completed for seven 3NF tables.
+- Named PRIMARY, FOREIGN, NOT NULL, UNIQUE, CHECK and DEFAULT definitions completed.
+- ON DELETE CASCADE, ON DELETE SET NULL and NO ACTION relationships completed.
+- Foreign-key and reporting indexes completed.
+- Reporting, summary and read-only views completed.
+- Staging, cleaning and parent-first loading scripts completed.
+- Constraint, cascade and validation tests completed.
+
+Execution status
+The scripts have not been run against the PDB because the local target PDB is currently mounted
+and the available SYSTEM account has insufficient privilege to open it. Oracle execution and
+screenshot evidence must be completed by a local SYSDBA or after the PDB is opened.
+
+Do not enable ARCHIVELOG on the shared lab server.

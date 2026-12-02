@@ -1,0 +1,52 @@
+<mxfile host="app.diagrams.net">
+  <diagram name="Final Oracle ERD" id="phase4-smart-waste">
+    <mxGraphModel dx="1800" dy="1100" grid="1" gridSize="10" page="1" pageScale="1" pageWidth="1800" pageHeight="1100">
+      <root>
+        <mxCell id="0"/>
+        <mxCell id="1" parent="0"/>
+        <mxCell id="region" value="REGION&#xa;PK region_id&#xa;UQ region_name" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#eef7f5;strokeColor=#0c5261;" vertex="1" parent="1">
+          <mxGeometry x="40" y="160" width="260" height="150" as="geometry"/>
+        </mxCell>
+        <mxCell id="subregion" value="SUBREGION&#xa;PK subregion_id&#xa;FK region_id - NO ACTION&#xa;UQ (region_id, subregion_name)" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#eef7f5;strokeColor=#0c5261;" vertex="1" parent="1">
+          <mxGeometry x="380" y="160" width="280" height="150" as="geometry"/>
+        </mxCell>
+        <mxCell id="country" value="COUNTRY&#xa;PK country_id&#xa;FK subregion_id - NO ACTION&#xa;UQ iso3&#xa;NOT NULL country_name" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#eef7f5;strokeColor=#0c5261;" vertex="1" parent="1">
+          <mxGeometry x="760" y="160" width="280" height="150" as="geometry"/>
+        </mxCell>
+        <mxCell id="source" value="DATA_SOURCE&#xa;PK source_id&#xa;UQ source_code&#xa;CK E/O/U" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#eef7f5;strokeColor=#0c5261;" vertex="1" parent="1">
+          <mxGeometry x="1140" y="160" width="260" height="150" as="geometry"/>
+        </mxCell>
+        <mxCell id="countryyear" value="COUNTRY_YEAR&#xa;PK (country_id, observation_year)&#xa;FK country_id - NO ACTION&#xa;CK year 2001-2024" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#eef7f5;strokeColor=#0c5261;" vertex="1" parent="1">
+          <mxGeometry x="380" y="560" width="280" height="170" as="geometry"/>
+        </mxCell>
+        <mxCell id="waste" value="WASTE_COLLECTION&#xa;PK (country_id, observation_year)&#xa;FK country-year - CASCADE&#xa;FK source - SET NULL&#xa;CK waste_collected &gt;= 0" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#eef7f5;strokeColor=#0c5261;" vertex="1" parent="1">
+          <mxGeometry x="760" y="560" width="300" height="170" as="geometry"/>
+        </mxCell>
+        <mxCell id="recycling" value="RECYCLING_RECORD&#xa;PK (country_id, observation_year)&#xa;FK country-year - CASCADE&#xa;FK source - SET NULL&#xa;CK pct 0-100" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#eef7f5;strokeColor=#0c5261;" vertex="1" parent="1">
+          <mxGeometry x="1140" y="560" width="300" height="170" as="geometry"/>
+        </mxCell>
+        <mxCell id="r1" value="1 - M NO ACTION" edge="1" parent="1" source="region" target="subregion">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="r2" value="1 - M NO ACTION" edge="1" parent="1" source="subregion" target="country">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="r3" value="1 - 0..M NO ACTION" edge="1" parent="1" source="country" target="countryyear">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="r4" value="1 - 0..M CASCADE" edge="1" parent="1" source="countryyear" target="waste">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="r5" value="1 - 0..M CASCADE" edge="1" parent="1" source="countryyear" target="recycling">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="r6" value="1 - 0..M SET NULL" edge="1" parent="1" source="source" target="waste">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="r7" value="1 - 0..M SET NULL" edge="1" parent="1" source="source" target="recycling">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

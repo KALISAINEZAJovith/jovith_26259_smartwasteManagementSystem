@@ -1,30 +1,38 @@
 # Smart Waste Management System
 
-**Student:** KALISA INEZA Jovith | **ID:** 26259 | **Group:** <A/B/C/D>
+**Student:** KALISA INEZA Jovith | **ID:** 26259 | **Group:** C
 **Course:** INSY 8311 – Database Development with PL/SQL | **Instructor:** Eric Maniraguha
 
 ## Problem statement
-TODO (your own words: who is affected by overflowing bins and inefficient collection, and why it matters).
+Urban and municipal waste operations are affected by overflowing bins, inefficient collection routes, missed pickups, and limited visibility of waste-generation and recycling patterns. These problems can increase collection costs, create public-health risks, pollute the environment, and reduce trust in municipal waste services.
 
 ## Objectives
-**Main objective:** TODO
+**Main objective:** Develop a normalized Oracle database that records waste and recycling information and supports efficient monitoring, reporting, and management decisions.
 
 **Specific objectives:**
-1. TODO
-2. TODO
-3. TODO
+1. Organize country, region, population, waste-collection, source, and recycling data into a 3NF Oracle design.
+2. Provide constraints, indexes, views, validation tests, and controlled referential actions that protect data quality.
+3. Load and validate at least 500 real records and support join, summary, subquery, and view-based reporting.
 
 ## Data source
-TODO (dataset name, link, licence, size, date collected).
+**Dataset:** `panel_country_year.csv`, containing 2,532 country-year waste and population records collected from the public UN UNSD and UN Population Division sources.
+
+**Format/licence:** CSV data under the United Nations Terms and Conditions of Use for personal, non-commercial use.
+
+**Source:** [UNSD Environmental Indicators](https://unstats.un.org/unsd/envstats/qindicators), [UN World Population Prospects](https://population.un.org/wpp/), and the [source repository](https://github.com/birkaslevente/smart-waste-analytics).
+
+**Size/date:** 295,702 bytes; collected for this project on 2 December 2026.
 
 ## Innovation
-Smart sensors and automated waste collection alerts. Planned tool: TODO (for example a DBMS_SCHEDULER job plus a dashboard).
+Smart sensors and automated waste collection alerts are represented by the planned operational process and can be implemented with the Oracle innovation component in [innovation/](innovation/).
+
+**Planned tool:** A PL/SQL procedure plus `DBMS_SCHEDULER` that reviews recorded waste values, creates alerts for records above an approved threshold, and stores alert history. It is currently delivered as executable SQL because the target PDB requires a SYSDBA to open.
 
 ## Planned tables
-BIN, AREA, SENSOR_READING, ALERT, VEHICLE, COLLECTOR, ROUTE, ROUTE_STOP, COLLECTION, DISPOSAL_SITE, MAINTENANCE_TICKET (to be confirmed in Phase II).
+The implemented Phase IV design is the 3NF logical model finalized in the Phase II and Phase IV ERDs: `REGION`, `SUBREGION`, `COUNTRY`, `DATA_SOURCE`, `COUNTRY_YEAR`, `WASTE_COLLECTION`, and `RECYCLING_RECORD`.
 
 ## Planned PL/SQL features
-TODO (say where each feature is used, e.g. "a trigger blocks a collection record for a bin that is not on the route").
+PL/SQL will support scheduled waste-threshold alerts, constraint exception testing, bulk-load revalidation, and data-quality reporting. The implementation script is in [innovation/scheduled_waste_monitor.sql](innovation/scheduled_waste_monitor.sql).
 
 ## Phase I – Business Process Modeling
 **Process:** Bin fill monitoring, alerting and collection dispatch, from sensor readings through dispatch and collection close-out.
@@ -62,7 +70,21 @@ TODO (say where each feature is used, e.g. "a trigger blocks a collection record
 **Setup scripts:** [database/setup/](database/setup/)
 
 ## Phase IV – Tables, Data Loading and Validation
-TODO
+**Oracle PDB:** `c_26259_jovith_smartwaste_db`
+
+**Final ERD:** [erd.png](docs/design/erd.png) ([editable draw.io source](docs/design/phase4_erd.drawio))
+
+**Data dictionary:** [data_dictionary.md](docs/design/data_dictionary.md)
+
+**DDL scripts:** [database/ddl/](database/ddl/)
+
+**Data staging and loading:** [database/dml/](database/dml/)
+
+**Constraint, referential-action and validation tests:** [database/tests/](database/tests/)
+
+**Join, GROUP BY, subquery and view tests:** [queries/test_queries.sql](queries/test_queries.sql)
+
+**Final submission checklist:** [FINAL_SUBMISSION_CHECKLIST.md](FINAL_SUBMISSION_CHECKLIST.md)
 
 ## Repository structure
 ```
@@ -82,4 +104,10 @@ innovation/             innovation documentation
 ```
 
 ## References
-TODO (APA, only sources you have actually read).
+United Nations Statistics Division. (n.d.). *UNSD environmental indicators: Waste*. https://unstats.un.org/unsd/envstats/qindicators
+
+United Nations Population Division. (n.d.). *World Population Prospects*. https://population.un.org/wpp/
+
+United Nations. (n.d.). *Terms and conditions of use of United Nations websites*. https://www.un.org/en/about-us/terms-of-use
+
+The [source repository](https://github.com/birkaslevente/smart-waste-analytics) documented and prepared the processed panel used for this coursework dataset. The repository mirrors United Nations indicators and population data.
