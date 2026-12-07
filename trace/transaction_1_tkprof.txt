@@ -1,0 +1,8 @@
+TKPROF evidence pending database execution.
+
+Run:
+ALTER SESSION SET SQL_TRACE=TRUE;
+SELECT * FROM vw_country_waste_report WHERE observation_year=2023;
+ALTER SESSION SET SQL_TRACE=FALSE;
+
+Format the resulting trace file with TKPROF and replace this placeholder.

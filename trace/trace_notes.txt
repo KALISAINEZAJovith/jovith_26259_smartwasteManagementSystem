@@ -1,0 +1,11 @@
+Transaction 1: allowed read/report transaction
+Transaction 2: denied weekday INSERT or UPDATE transaction
+
+Capture SQL_TRACE or ALTER SESSION SET SQL_TRACE=TRUE for both, format with TKPROF,
+and replace this file with the two .trc and .txt artifacts.
+
+Required evidence:
+- parse counts and elapsed times
+- execute counts and elapsed times
+- fetch counts and elapsed times
+- application conclusion and planned improvement

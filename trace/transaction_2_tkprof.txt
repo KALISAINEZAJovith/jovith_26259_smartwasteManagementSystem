@@ -1,0 +1,11 @@
+TKPROF evidence pending database execution.
+
+Run:
+ALTER SESSION SET SQL_TRACE=TRUE;
+INSERT INTO country_year(country_id, observation_year,
+                         population_1000, growth_rate_pct,
+                         pop_density_per_km2)
+VALUES (-999, 2023, 1, 0, 1);
+ALTER SESSION SET SQL_TRACE=FALSE;
+
+Format the resulting trace file with TKPROF and replace this placeholder.
