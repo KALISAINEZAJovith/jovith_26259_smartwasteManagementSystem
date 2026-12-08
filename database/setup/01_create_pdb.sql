@@ -7,8 +7,7 @@
 -- Phase   : III
 -- ============================================================
 
--- Run this script as a CDB user with SYSDBA privileges.
-ALTER SESSION SET CONTAINER = CDB$ROOT;
+-- Connect as SYSDBA directly to CDB$ROOT before running this script.
 
 CREATE PLUGGABLE DATABASE c_26259_jovith_smartwaste_db
     ADMIN USER jovith_admin IDENTIFIED BY jovith

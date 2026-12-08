@@ -7,8 +7,7 @@
 -- Phase   : III
 -- ============================================================
 
--- Run this script while connected to c_26259_jovith_smartwaste_db.
-ALTER SESSION SET CONTAINER = c_26259_jovith_smartwaste_db;
+-- Connect as a PDB administrator directly to c_26259_jovith_smartwaste_db.
 
 CREATE TABLESPACE smartwaste_data
     DATAFILE 'smartwaste_data01.dbf'

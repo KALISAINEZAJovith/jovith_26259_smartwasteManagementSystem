@@ -5,28 +5,23 @@ Group: C
 Project: Smart Waste Management System
 PDB: C_26259_JOVITH_SMARTWASTE_DB
 Admin user: JOVITH_ADMIN
-EM Express port: 5559
 Oracle version: 21.3.0.0.0
+Verification time: 2026-12-09 00:18:22 (Oracle server time)
 
-Connection checks
-- Initial database: ORCLPDB
-- Initial NLS character set: AL32UTF8
-- Initial database mode: READ WRITE
-- Initial archive log mode: NOARCHIVELOG
-- Target PDB before creation: did not exist
+Live SQLcl verification
+- Connected directly to C_26259_JOVITH_SMARTWASTE_DB as JOVITH_ADMIN.
+- Database access mode: READ WRITE.
+- JOVITH_ADMIN account status: OPEN.
+- Default tablespace: SMARTWASTE_DATA.
+- Temporary tablespace: SMARTWASTE_TEMP.
+- SMARTWASTE_DATA: ONLINE, permanent, 100 MB, autoextend enabled, 1,024 MB maximum.
+- SMARTWASTE_IDX: ONLINE, permanent, 50 MB, autoextend enabled, 500 MB maximum.
+- SMARTWASTE_TEMP: ONLINE, temporary, 50 MB, autoextend enabled, 500 MB maximum.
+- EM Express HTTPS port: 5559.
+- Archive log mode: NOARCHIVELOG.
+- Database character set: AL32UTF8.
 
-Creation attempt
-- PDB creation with FILE_NAME_CONVERT succeeded.
-- Oracle reported: "Pluggable database C_26259_JOVITH_SMARTWASTE_DB created."
-- PDB query after creation:
-  PDB_NAME = C_26259_JOVITH_SMARTWASTE_DB
-  STATUS = NEW
-  OPEN_MODE = MOUNTED
-
-Pending action
-The available SYSTEM account could create the PDB but lacked the privilege to open it.
-Ask a local SYSDBA or instructor to run:
-  ALTER PLUGGABLE DATABASE c_26259_jovith_smartwaste_db OPEN;
-  ALTER PLUGGABLE DATABASE c_26259_jovith_smartwaste_db SAVE STATE;
-
-Do not enable ARCHIVELOG on the shared lab server.
+The PDB is now open and directly reachable. This supersedes the earlier record that it
+was mounted. Archive logging was not enabled. The SQLcl query results above were
+verified during this session; dated screenshots with the PDB name should still be
+captured for the final presentation/submission.

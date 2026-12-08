@@ -14,8 +14,17 @@ DECLARE
     v_waste NUMBER := 1200;
     v_result VARCHAR2(400);
 BEGIN
-    prc_record_waste(v_country_id, v_year, 'E', v_waste, v_result);
-    DBMS_OUTPUT.PUT_LINE('Normal waste test: ' || v_result);
+    IF fn_is_restricted_action(TRUNC(SYSDATE)) THEN
+        DBMS_OUTPUT.PUT_LINE(
+            'SKIP normal waste test: run on an unrestricted day.'
+        );
+    ELSE
+        prc_record_waste(v_country_id, v_year, 'E', v_waste, v_result);
+        IF v_result LIKE 'Rejected:%' THEN
+            RAISE_APPLICATION_ERROR(-20511, v_result);
+        END IF;
+        DBMS_OUTPUT.PUT_LINE('PASS normal waste test: ' || v_result);
+    END IF;
     ROLLBACK;
 END;
 /
@@ -25,8 +34,17 @@ DECLARE
     v_waste NUMBER := 0;
     v_result VARCHAR2(400);
 BEGIN
-    prc_record_waste(8, 2023, 'E', v_waste, v_result);
-    DBMS_OUTPUT.PUT_LINE('Edge zero-waste test: ' || v_result);
+    IF fn_is_restricted_action(TRUNC(SYSDATE)) THEN
+        DBMS_OUTPUT.PUT_LINE(
+            'SKIP zero-waste test: run on an unrestricted day.'
+        );
+    ELSE
+        prc_record_waste(8, 2023, 'E', v_waste, v_result);
+        IF v_result LIKE 'Rejected:%' THEN
+            RAISE_APPLICATION_ERROR(-20512, v_result);
+        END IF;
+        DBMS_OUTPUT.PUT_LINE('PASS zero-waste test: ' || v_result);
+    END IF;
     ROLLBACK;
 END;
 /
@@ -37,15 +55,28 @@ DECLARE
     v_result VARCHAR2(400);
 BEGIN
     prc_record_waste(8, 2023, 'E', v_waste, v_result);
+    IF v_result NOT LIKE 'Rejected:%' THEN
+        RAISE_APPLICATION_ERROR(-20513,
+            'Invalid negative-waste input was not rejected.');
+    END IF;
     DBMS_OUTPUT.PUT_LINE('Invalid negative-waste test: ' || v_result);
     ROLLBACK;
 END;
 /
 
 -- Function tests
-SELECT fn_valid_source_code('E') AS source_e_valid,
-       fn_valid_source_code('X') AS source_x_valid
-FROM dual;
+DECLARE
+BEGIN
+    DBMS_OUTPUT.PUT_LINE(
+        'source E valid=' ||
+        CASE WHEN fn_valid_source_code('E') THEN 'TRUE' ELSE 'FALSE' END
+    );
+    DBMS_OUTPUT.PUT_LINE(
+        'source X valid=' ||
+        CASE WHEN fn_valid_source_code('X') THEN 'TRUE' ELSE 'FALSE' END
+    );
+END;
+/
 
 SELECT fn_recycling_grade(55) AS high_grade,
        fn_recycling_grade(30) AS medium_grade,

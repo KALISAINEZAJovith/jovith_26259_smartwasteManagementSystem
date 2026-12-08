@@ -26,7 +26,13 @@ Urban and municipal waste operations are affected by overflowing bins, inefficie
 ## Innovation
 Smart sensors and automated waste collection alerts are represented by the planned operational process and can be implemented with the Oracle innovation component in [innovation/](innovation/).
 
-**Planned tool:** A PL/SQL procedure plus `DBMS_SCHEDULER` that reviews recorded waste values, creates alerts for records above an approved threshold, and stores alert history. It is currently delivered as executable SQL because the target PDB requires a SYSDBA to open.
+**Tool:** A PL/SQL procedure plus `DBMS_SCHEDULER` that reviews recorded waste values, creates alerts for records above a threshold, and stores alert history. The script is in the repository; the scheduler job remains disabled pending review and execution against loaded data.
+
+## Phase 0 - Research and Proposal
+
+**Research log:** [docs/research/research_log.md](docs/research/research_log.md)
+
+**Project proposal:** [docs/proposal/proposal.md](docs/proposal/proposal.md)
 
 ## Planned tables
 The implemented Phase IV design is the 3NF logical model finalized in the Phase II and Phase IV ERDs: `REGION`, `SUBREGION`, `COUNTRY`, `DATA_SOURCE`, `COUNTRY_YEAR`, `WASTE_COLLECTION`, and `RECYCLING_RECORD`.
@@ -128,7 +134,7 @@ PL/SQL will support scheduled waste-threshold alerts, constraint exception testi
 
 **Final presentation:** [docs/presentation/C_26259_Jovith_SmartWaste_presentation.pptx](docs/presentation/C_26259_Jovith_SmartWaste_presentation.pptx)
 
-**Challenges:** Sparse and missing UNSD values, inconsistent source encoding, PDB mounting privilege restrictions, and shared-server archive-log limitations made repeated execution and evidence collection difficult.
+**Challenges:** Sparse and missing UNSD values, inconsistent source encoding, PDB mounting privilege restrictions, and shared-server archive-log limitations made repeated execution and evidence collection difficult. The target PDB is now open and reachable; archive logging remains disabled.
 
 **How they were solved:** Raw data was preserved unchanged, quality counts were recorded, country-year data was normalized to 3NF, scripts were separated by responsibility, and archive-log changes were documented for SYSDBA-only local execution.
 
@@ -136,20 +142,21 @@ PL/SQL will support scheduled waste-threshold alerts, constraint exception testi
 
 ## How to run
 
-1. Open Oracle SQLcl or SQL Developer as a local SYSDBA/CDB administrator.
-2. Run [01_create_pdb.sql](database/setup/01_create_pdb.sql), then [02_create_user.sql](database/setup/02_create_user.sql), [03_tablespaces.sql](database/setup/03_tablespaces.sql), and [04_archive_log.sql](database/setup/04_archive_log.sql). Do not enable archive logging on a shared lab server.
-3. Connect directly to `c_26259_jovith_smartwaste_db` as `jovith_admin` and run [05_verify.sql](database/setup/05_verify.sql).
-4. Run the DDL scripts [01_create_tables.sql](database/ddl/01_create_tables.sql), [02_constraints.sql](database/ddl/02_constraints.sql), [03_indexes.sql](database/ddl/03_indexes.sql), and [04_views.sql](database/ddl/04_views.sql).
-5. Run [05_staging_load.sql](database/dml/05_staging_load.sql), import `data/raw/panel_country_year.csv` with the SQL*Loader control file [panel_country_year.ctl](database/dml/panel_country_year.ctl), then run [06_clean.sql](database/dml/06_clean.sql) and [07_load_tables.sql](database/dml/07_load_tables.sql).
-6. Run the innovation script [scheduled_waste_monitor.sql](innovation/scheduled_waste_monitor.sql) before the bulk-alert procedure, then run the PL/SQL procedures, functions, package specification/body, analytics, and trigger scripts in numbered order.
-7. Run [tests/11_phase5_tests.sql](tests/11_phase5_tests.sql), [tests/12_phase6_tests.sql](tests/12_phase6_tests.sql), [database/tests/10_validation.sql](database/tests/10_validation.sql), and [queries/test_queries.sql](queries/test_queries.sql).
-8. Run the innovation script, enable `JOB_MONITOR_WASTE_THRESHOLD` only after review, and capture PDB-name screenshots for the live demo.
+1. Connect as SYSDBA directly to `CDB$ROOT` and run [01_create_pdb.sql](database/setup/01_create_pdb.sql) only if the PDB does not already exist. If it exists but is mounted, open it from `CDB$ROOT` with `ALTER PLUGGABLE DATABASE c_26259_jovith_smartwaste_db OPEN;`. Opening and saving the PDB state require the appropriate CDB privileges.
+2. Connect as SYSDBA directly to `c_26259_jovith_smartwaste_db`; run [02_create_user.sql](database/setup/02_create_user.sql) and [03_tablespaces.sql](database/setup/03_tablespaces.sql).
+3. Connect as SYSDBA directly to `CDB$ROOT` to inspect archive-log mode with [04_archive_log.sql](database/setup/04_archive_log.sql). Do not enable archive logging on a shared lab server.
+4. Connect directly to `c_26259_jovith_smartwaste_db` as `jovith_admin` and run [05_verify.sql](database/setup/05_verify.sql).
+5. Still connected directly to the PDB as `jovith_admin`, run the DDL scripts [01_create_tables.sql](database/ddl/01_create_tables.sql), [02_constraints.sql](database/ddl/02_constraints.sql), [03_indexes.sql](database/ddl/03_indexes.sql), and [04_views.sql](database/ddl/04_views.sql).
+6. Run [05_staging_load.sql](database/dml/05_staging_load.sql), import `data/raw/panel_country_year.csv` with the SQL*Loader control file [panel_country_year.ctl](database/dml/panel_country_year.ctl), then run [06_clean.sql](database/dml/06_clean.sql) and [07_load_tables.sql](database/dml/07_load_tables.sql). These scripts expect a direct connection to the target PDB; they do not switch containers. The bulk-load script temporarily disables the three operational write-protection triggers and re-enables them before validating constraints.
+7. Run the innovation script [scheduled_waste_monitor.sql](innovation/scheduled_waste_monitor.sql) before the bulk-alert procedure, then run the PL/SQL procedures, functions, package specification/body, analytics, and trigger scripts in numbered order.
+8. Run [tests/11_phase5_tests.sql](tests/11_phase5_tests.sql), [tests/12_phase6_tests.sql](tests/12_phase6_tests.sql), [database/tests/08_constraint_tests.sql](database/tests/08_constraint_tests.sql), [database/tests/09_cascade_tests.sql](database/tests/09_cascade_tests.sql), [database/tests/10_validation.sql](database/tests/10_validation.sql), and [queries/test_queries.sql](queries/test_queries.sql). Valid writes, the DEFAULT write test, CASCADE, SET NULL, and the allowed-write trigger case require an unrestricted day; denied-write tests should run on a restricted day.
+9. Enable `JOB_MONITOR_WASTE_THRESHOLD` only after review, then capture PDB-name screenshots and actual test outputs for the live demo.
 
 ## Repository structure
 ```
 data/raw/               raw dataset (never edited) + data/dataset_card.md
 docs/research/          research_log.md
-docs/proposal/          proposal
+docs/proposal/          proposal.md
 docs/presentation/      slides
 docs/business_process/  diagram + explanation
 docs/design/            normalization.md, erd.png, data_dictionary.md

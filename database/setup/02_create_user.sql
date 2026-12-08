@@ -7,8 +7,7 @@
 -- Phase   : III
 -- ============================================================
 
--- Run this script as SYS, or another CDB user with local PDB privileges.
-ALTER SESSION SET CONTAINER = c_26259_jovith_smartwaste_db;
+-- Connect as SYSDBA directly to c_26259_jovith_smartwaste_db before running this script.
 
 DECLARE
     l_user_count NUMBER;

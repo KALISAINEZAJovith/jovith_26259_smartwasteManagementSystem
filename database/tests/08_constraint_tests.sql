@@ -82,27 +82,33 @@ DECLARE
     v_country_id NUMBER;
     v_year NUMBER;
 BEGIN
-    SELECT cy.country_id, cy.observation_year
-    INTO v_country_id, v_year
-    FROM country_year cy
-    WHERE NOT EXISTS (
-        SELECT 1 FROM waste_collection w
-        WHERE w.country_id = cy.country_id
-          AND w.observation_year = cy.observation_year
-    )
-    AND ROWNUM = 1;
+    IF fn_is_restricted_action(TRUNC(SYSDATE)) THEN
+        DBMS_OUTPUT.PUT_LINE(
+            'SKIP DEFAULT test: run on an unrestricted day.'
+        );
+    ELSE
+        SELECT cy.country_id, cy.observation_year
+        INTO v_country_id, v_year
+        FROM country_year cy
+        WHERE NOT EXISTS (
+            SELECT 1 FROM waste_collection w
+            WHERE w.country_id = cy.country_id
+              AND w.observation_year = cy.observation_year
+        )
+        AND ROWNUM = 1;
 
-    INSERT INTO waste_collection(country_id, observation_year,
-                                 waste_collected_1000t)
-    VALUES (v_country_id, v_year, 0);
+        INSERT INTO waste_collection(country_id, observation_year,
+                                     waste_collected_1000t)
+        VALUES (v_country_id, v_year, 0);
 
-    DBMS_OUTPUT.PUT_LINE(
-        'PASS DEFAULT: waste_collection.source_id defaulted to 3'
-    );
+        DBMS_OUTPUT.PUT_LINE(
+            'PASS DEFAULT: waste_collection.source_id defaulted to 3'
+        );
 
-    DELETE FROM waste_collection
-    WHERE country_id = v_country_id
-      AND observation_year = v_year;
+        DELETE FROM waste_collection
+        WHERE country_id = v_country_id
+          AND observation_year = v_year;
+    END IF;
 END;
 /
 

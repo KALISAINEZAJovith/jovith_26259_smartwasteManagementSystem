@@ -17,6 +17,7 @@ CREATE OR REPLACE PROCEDURE prc_upsert_country_year(
     p_result OUT VARCHAR2
 ) AS
     e_invalid_action EXCEPTION;
+    v_country_count PLS_INTEGER;
 BEGIN
     SAVEPOINT sp_upsert_country_year;
 
@@ -29,7 +30,12 @@ BEGIN
     IF p_action NOT IN ('INSERT','UPDATE') THEN
         RAISE e_invalid_action;
     END IF;
-    IF NOT EXISTS (SELECT 1 FROM country WHERE country_id = p_country_id) THEN
+    SELECT COUNT(*)
+    INTO v_country_count
+    FROM country
+    WHERE country_id = p_country_id;
+
+    IF v_country_count = 0 THEN
         RAISE_APPLICATION_ERROR(-20013, 'Country does not exist.');
     END IF;
 

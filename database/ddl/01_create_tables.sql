@@ -7,7 +7,7 @@
 -- Phase   : IV
 -- ============================================================
 
-ALTER SESSION SET CONTAINER = c_26259_jovith_smartwaste_db;
+-- Connect directly to c_26259_jovith_smartwaste_db before running this script.
 
 CREATE TABLE region (
     region_id NUMBER(10),

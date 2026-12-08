@@ -7,7 +7,7 @@
 -- Phase   : IV
 -- ============================================================
 
-ALTER SESSION SET CONTAINER = c_26259_jovith_smartwaste_db;
+-- Connect directly to c_26259_jovith_smartwaste_db before running this script.
 
 -- Show raw staging counts before cleaning.
 SELECT COUNT(*) AS staging_rows FROM stg_panel_country_year;

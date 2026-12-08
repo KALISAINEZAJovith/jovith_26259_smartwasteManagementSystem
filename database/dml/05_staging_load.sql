@@ -7,7 +7,7 @@
 -- Phase   : IV
 -- ============================================================
 
-ALTER SESSION SET CONTAINER = c_26259_jovith_smartwaste_db;
+-- Connect directly to c_26259_jovith_smartwaste_db before running this script.
 
 -- All staging columns are VARCHAR2 so SQL Developer Import Data
 -- and SQL*Loader do not reject raw text or blank values.

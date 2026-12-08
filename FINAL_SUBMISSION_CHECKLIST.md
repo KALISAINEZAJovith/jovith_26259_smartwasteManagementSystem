@@ -1,5 +1,6 @@
 # Final Submission Checklist
 
+- [x] Phase 0 research log and project proposal are documented.
 - [x] Phase I process explanation and editable draw.io diagram source are prepared.
 - [x] Phase I published diagram link is public to anyone with the link.
 - [x] Phase II raw dataset is preserved unchanged and contains 2,532 records.
@@ -10,12 +11,15 @@
 - [x] Phase IV DDL, constraints, indexes, views, staging, cleaning and loading scripts are prepared.
 - [x] Phase IV ERD, source file and data dictionary are prepared.
 - [x] Constraint, cascade, validation and query test scripts are prepared.
-- [ ] Oracle PDB opened and tablespace evidence generated with the student's PDB name.
-- [ ] SQL*Loader raw import run successfully.
-- [ ] All DDL and DML scripts run in the student's PDB.
-- [ ] Constraint violation evidence captured.
+- [x] Phase V procedures, package and functions compile without errors in the target PDB.
+- [ ] Phase VI tests demonstrate real allowed and denied writes and corresponding audit rows.
+- [ ] Phase VI trace files contain actual SQL Trace/TKPROF results rather than placeholders.
+- [x] Oracle PDB opened and tablespace settings verified; see `screenshots/phase3_verification.txt`.
+- [x] SQL*Loader raw import run successfully (2,532 rows, 0 errors).
+- [x] DDL/DML schema and load scripts run in the student's PDB.
+- [x] Constraint violation tests passed; see `screenshots/phase4_validation.txt`.
 - [ ] Cascade, set-null and no-action evidence captured.
-- [ ] Views queried and test query outputs captured.
+- [x] Views queried and test query outputs captured; see `screenshots/phase4_validation.txt`.
 - [ ] DBMS_SCHEDULER innovation job enabled only after confirming the PDB and threshold.
 - [ ] Screenshots show PDB name and date/time where possible.
 - [ ] Repository is pushed before the announced deadline.

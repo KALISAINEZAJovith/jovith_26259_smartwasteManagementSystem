@@ -12,8 +12,7 @@
 -- Enabling it on one PDB would not affect the CDB or another PDB.
 -- Use SYSDBA and restart the CDB; do not run this on a shared lab server.
 
--- Run in CDB$ROOT as SYSDBA to inspect the archive log mode.
-ALTER SESSION SET CONTAINER = CDB$ROOT;
+-- Connect as SYSDBA directly to CDB$ROOT to inspect the archive log mode.
 SELECT log_mode FROM v$database;
 
 -- LOCAL INSTALLATION ONLY:

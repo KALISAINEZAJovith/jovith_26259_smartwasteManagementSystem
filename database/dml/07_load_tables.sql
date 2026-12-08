@@ -7,7 +7,24 @@
 -- Phase   : IV
 -- ============================================================
 
-ALTER SESSION SET CONTAINER = c_26259_jovith_smartwaste_db;
+-- Connect directly to c_26259_jovith_smartwaste_db before running this script.
+
+-- A controlled initial load must not be rejected by the operational write
+-- restrictions. Re-enable these triggers after loading, before validation.
+BEGIN
+    FOR r IN (
+        SELECT trigger_name
+        FROM user_triggers
+        WHERE trigger_name IN (
+            'TRG_COUNTRY_YEAR_WRITE',
+            'TRG_RECYCLING_RECORD_WRITE',
+            'TRG_WASTE_COLLECTION_COMPOUND'
+        )
+    ) LOOP
+        EXECUTE IMMEDIATE 'ALTER TRIGGER ' || r.trigger_name || ' DISABLE';
+    END LOOP;
+END;
+/
 
 -- Data sources
 MERGE INTO data_source d
@@ -146,6 +163,21 @@ WHEN NOT MATCHED THEN INSERT (
 ) VALUES (
     s.country_id, s.observation_year, s.source_id, s.recycled_pct
 );
+
+BEGIN
+    FOR r IN (
+        SELECT trigger_name
+        FROM user_triggers
+        WHERE trigger_name IN (
+            'TRG_COUNTRY_YEAR_WRITE',
+            'TRG_RECYCLING_RECORD_WRITE',
+            'TRG_WASTE_COLLECTION_COMPOUND'
+        )
+    ) LOOP
+        EXECUTE IMMEDIATE 'ALTER TRIGGER ' || r.trigger_name || ' ENABLE';
+    END LOOP;
+END;
+/
 
 -- Re-enable and validate all project constraints after loading.
 BEGIN

@@ -1,28 +1,50 @@
-Phase IV validation record
+Phase IV-VI Oracle validation record
 Student: KALISA INEZA Jovith
 Student ID: 26259
 Group: C
 Project: Smart Waste Management System
 PDB: C_26259_JOVITH_SMARTWASTE_DB
+Verification time: 2026-12-09 (Oracle server time)
 
-Raw source
-- 2,532 rows
-- 142 countries
-- 2001–2024
-- Raw file: data/raw/panel_country_year.csv
+Import, cleaning, and normalized row counts
+- SQLcl imported 2,532 rows from panel_country_year.csv with 0 load errors.
+- Staging rows: 2,532.
+- Cleaning reported missing waste values: 476; missing recycling values: 1,045;
+  recycling values outside 0-100: 5.
+- REGION: 5; SUBREGION: 22; COUNTRY: 142; DATA_SOURCE: 3.
+- COUNTRY_YEAR: 2,532; WASTE_COLLECTION: 2,532; RECYCLING_RECORD: 2,532.
+- Orphan waste facts: 0; orphan recycling facts: 0.
 
-Deliverable status
-- DDL scripts completed for seven 3NF tables.
-- Named PRIMARY, FOREIGN, NOT NULL, UNIQUE, CHECK and DEFAULT definitions completed.
-- ON DELETE CASCADE, ON DELETE SET NULL and NO ACTION relationships completed.
-- Foreign-key and reporting indexes completed.
-- Reporting, summary and read-only views completed.
-- Staging, cleaning and parent-first loading scripts completed.
-- Constraint, cascade and validation tests completed.
+Constraints and PL/SQL status
+- Project constraints: 13 CHECK, 7 PRIMARY KEY, 7 FOREIGN KEY, and 4 UNIQUE.
+- All listed constraints are ENABLED and VALIDATED.
+- All five Phase V procedures and the project functions, package, triggers, and
+  views report VALID.
+- PRC_UPSERT_COUNTRY_YEAR was repaired to replace unsupported IF EXISTS syntax
+  with SELECT COUNT(*) and recompiled successfully; USER_ERRORS has no errors.
+- JOB_MONITOR_WASTE_THRESHOLD exists and remains disabled.
 
-Execution status
-The scripts have not been run against the PDB because the local target PDB is currently mounted
-and the available SYSTEM account has insufficient privilege to open it. Oracle execution and
-screenshot evidence must be completed by a local SYSDBA or after the PDB is opened.
+Tests executed
+- Phase IV constraint tests passed for primary key, foreign key, NOT NULL, UNIQUE,
+  and CHECK rejection. The default-value write test was skipped because writes are
+  restricted on the test date.
+- Referential-action tests passed for NO ACTION. CASCADE and SET NULL were skipped
+  because the current date is restricted; rerun those tests on an unrestricted day.
+- Validation found no orphan facts; all constraints remained enabled and validated.
+- The indexed and unindexed observation-year explain plans both chose a full scan
+  for the current table size.
+- Reporting queries returned country/region reports, a subquery result, and the
+  protected lookup-view rows.
+- Phase V invalid negative-waste input was rejected; source-code and recycling-grade
+  function checks passed. Valid waste writes were skipped because the current day is
+  restricted; run those tests on an unrestricted day.
+- Phase VI upcoming-month holiday restriction passed. A restricted-day
+  COUNTRY_YEAR update was rejected and written to AUDIT_LOG. The injection-shaped
+  bind was rejected as an invalid country ID.
 
-Do not enable ARCHIVELOG on the shared lab server.
+Remaining evidence
+- Successful valid writes, default value, CASCADE, SET NULL, and the trigger's
+  allowed-write/audit branch require an unrestricted day and have not yet been
+  demonstrated.
+- TKPROF traces and dated screenshots still need to be captured.
+- The scheduler job remains disabled pending review.

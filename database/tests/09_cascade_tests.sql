@@ -16,52 +16,69 @@ DECLARE
     v_waste_count NUMBER;
     v_recycling_count NUMBER;
 BEGIN
-    SELECT cy.country_id, cy.observation_year
-    INTO v_country_id, v_year
-    FROM country_year cy
-    WHERE EXISTS (
-        SELECT 1 FROM waste_collection w
-        WHERE w.country_id = cy.country_id
-          AND w.observation_year = cy.observation_year
-    )
-    AND ROWNUM = 1;
+    IF fn_is_restricted_action(TRUNC(SYSDATE)) THEN
+        DBMS_OUTPUT.PUT_LINE(
+            'SKIP CASCADE test: country-year writes are restricted today.'
+        );
+    ELSE
+        SELECT cy.country_id, cy.observation_year
+        INTO v_country_id, v_year
+        FROM country_year cy
+        WHERE EXISTS (
+            SELECT 1 FROM waste_collection w
+            WHERE w.country_id = cy.country_id
+              AND w.observation_year = cy.observation_year
+        )
+        AND ROWNUM = 1;
 
-    DELETE FROM country_year
-    WHERE country_id = v_country_id
-      AND observation_year = v_year;
+        DELETE FROM country_year
+        WHERE country_id = v_country_id
+          AND observation_year = v_year;
 
-    SELECT COUNT(*) INTO v_waste_count
-    FROM waste_collection
-    WHERE country_id = v_country_id
-      AND observation_year = v_year;
+        SELECT COUNT(*) INTO v_waste_count
+        FROM waste_collection
+        WHERE country_id = v_country_id
+          AND observation_year = v_year;
 
-    SELECT COUNT(*) INTO v_recycling_count
-    FROM recycling_record
-    WHERE country_id = v_country_id
-      AND observation_year = v_year;
+        SELECT COUNT(*) INTO v_recycling_count
+        FROM recycling_record
+        WHERE country_id = v_country_id
+          AND observation_year = v_year;
 
-    DBMS_OUTPUT.PUT_LINE(
-        'CASCADE waste=' || v_waste_count ||
-        ', recycling=' || v_recycling_count
-    );
+        DBMS_OUTPUT.PUT_LINE(
+            'CASCADE waste=' || v_waste_count ||
+            ', recycling=' || v_recycling_count
+        );
+    END IF;
 END;
 /
 
 -- ON DELETE SET NULL: source 1 deletion is rolled back after demonstration.
 DECLARE
     v_before NUMBER;
+    v_after NUMBER;
 BEGIN
-    SELECT COUNT(*) INTO v_before
-    FROM waste_collection
-    WHERE source_id = 1;
+    IF fn_is_restricted_action(TRUNC(SYSDATE)) THEN
+        DBMS_OUTPUT.PUT_LINE(
+            'SKIP SET NULL test: run on an unrestricted day.'
+        );
+    ELSE
+        SELECT COUNT(*) INTO v_before
+        FROM waste_collection
+        WHERE source_id = 1;
 
-    DELETE FROM data_source
-    WHERE source_id = 1;
+        DELETE FROM data_source
+        WHERE source_id = 1;
 
-    DBMS_OUTPUT.PUT_LINE(
-        'SET NULL: source 1 removed; waste rows source_id now null=' ||
-        (SELECT COUNT(*) FROM waste_collection WHERE source_id IS NULL)
-    );
+        SELECT COUNT(*) INTO v_after
+        FROM waste_collection
+        WHERE source_id IS NULL;
+
+        DBMS_OUTPUT.PUT_LINE(
+            'SET NULL: source 1 removed; waste rows source_id now null=' ||
+            v_after || ' (before=' || v_before || ')'
+        );
+    END IF;
 END;
 /
 
