@@ -137,8 +137,8 @@ PL/SQL will support scheduled waste-threshold alerts, constraint exception testi
 ## How to run
 
 1. Open Oracle SQLcl or SQL Developer as a local SYSDBA/CDB administrator.
-2. Run [01_create_pdb.sql](database/setup/01_create_pdb.sql), then [02_create_user.sql](database/setup/02_create_user.sql), [03_tablespaces.sql](database/setup/03_tablespaces.sql), [04_archive_log.sql](database/setup/04_archive_log.sql), and [05_verify.sql](database/setup/05_verify.sql). Do not enable archive logging on a shared lab server.
-3. Connect to `c_26259_jovith_smartwaste_db` as `jovith_admin`.
+2. Run [01_create_pdb.sql](database/setup/01_create_pdb.sql), then [02_create_user.sql](database/setup/02_create_user.sql), [03_tablespaces.sql](database/setup/03_tablespaces.sql), and [04_archive_log.sql](database/setup/04_archive_log.sql). Do not enable archive logging on a shared lab server.
+3. Connect directly to `c_26259_jovith_smartwaste_db` as `jovith_admin` and run [05_verify.sql](database/setup/05_verify.sql).
 4. Run the DDL scripts [01_create_tables.sql](database/ddl/01_create_tables.sql), [02_constraints.sql](database/ddl/02_constraints.sql), [03_indexes.sql](database/ddl/03_indexes.sql), and [04_views.sql](database/ddl/04_views.sql).
 5. Run [05_staging_load.sql](database/dml/05_staging_load.sql), import `data/raw/panel_country_year.csv` with the SQL*Loader control file [panel_country_year.ctl](database/dml/panel_country_year.ctl), then run [06_clean.sql](database/dml/06_clean.sql) and [07_load_tables.sql](database/dml/07_load_tables.sql).
 6. Run the innovation script [scheduled_waste_monitor.sql](innovation/scheduled_waste_monitor.sql) before the bulk-alert procedure, then run the PL/SQL procedures, functions, package specification/body, analytics, and trigger scripts in numbered order.

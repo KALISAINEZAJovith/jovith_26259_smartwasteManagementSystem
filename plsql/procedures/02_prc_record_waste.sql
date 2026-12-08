@@ -15,6 +15,7 @@ CREATE OR REPLACE PROCEDURE prc_record_waste(
     p_result OUT VARCHAR2
 ) AS
     v_source_id data_source.source_id%TYPE;
+    v_parent_count PLS_INTEGER;
 BEGIN
     SAVEPOINT sp_record_waste;
 
@@ -24,11 +25,13 @@ BEGIN
     IF NOT fn_valid_source_code(p_source_code) THEN
         RAISE_APPLICATION_ERROR(-20022, 'Source code must be E, O or U.');
     END IF;
-    IF NOT EXISTS (
-        SELECT 1 FROM country_year
-        WHERE country_id = p_country_id
-          AND observation_year = p_observation_year
-    ) THEN
+    SELECT COUNT(*)
+    INTO v_parent_count
+    FROM country_year
+    WHERE country_id = p_country_id
+      AND observation_year = p_observation_year;
+
+    IF v_parent_count = 0 THEN
         RAISE_APPLICATION_ERROR(-20023, 'Country-year parent does not exist.');
     END IF;
 

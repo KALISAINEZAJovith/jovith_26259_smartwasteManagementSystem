@@ -7,14 +7,9 @@
 -- Phase   : III
 -- ============================================================
 
--- Run this script in CDB$ROOT for PDB and CDB information.
-ALTER SESSION SET CONTAINER = CDB$ROOT;
-
-SELECT pdb_name, status, open_mode
-FROM cdb_pdbs
-WHERE pdb_name = 'C_26259_JOVITH_SMARTWASTE_DB';
-
-ALTER SESSION SET CONTAINER = c_26259_jovith_smartwaste_db;
+-- Connect directly to the target PDB before running this script.
+SELECT SYS_CONTEXT('USERENV', 'CON_NAME') AS current_container
+FROM dual;
 
 BEGIN
     DBMS_XDB_CONFIG.SETHTTPSPORT(5559);
@@ -46,10 +41,3 @@ SELECT
 FROM dba_temp_files
 WHERE tablespace_name = 'SMARTWASTE_TEMP'
 ORDER BY tablespace_name;
-
-SELECT name, con_id, open_mode
-FROM v$pdbs
-WHERE name = 'C_26259_JOVITH_SMARTWASTE_DB';
-
-ALTER SESSION SET CONTAINER = CDB$ROOT;
-SELECT log_mode FROM v$database;
