@@ -1,11 +1,14 @@
-TKPROF evidence pending database execution.
+This file requires replacement with TKPROF output from the actual raw .trc file.
 
-Run:
+Run the denied transaction on a weekday or an upcoming-month holiday:
 ALTER SESSION SET SQL_TRACE=TRUE;
-INSERT INTO country_year(country_id, observation_year,
-                         population_1000, growth_rate_pct,
-                         pop_density_per_km2)
-VALUES (-999, 2023, 1, 0, 1);
+UPDATE country_year
+SET population_1000=population_1000
+WHERE country_id=380 AND observation_year=2023;
 ALTER SESSION SET SQL_TRACE=FALSE;
 
-Format the resulting trace file with TKPROF and replace this placeholder.
+The trigger must raise the clear Phase VI error and the autonomous audit procedure
+must insert an audit row with result DENIED.
+
+TKPROF command on the Oracle host:
+tkprof <raw_trace_file.trc> transaction_2_tkprof.txt

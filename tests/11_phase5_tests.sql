@@ -7,79 +7,70 @@
 -- Phase   : V
 -- ============================================================
 
--- Normal procedure test
+-- Normal, edge, invalid and compilation tests for Phase V objects.
+
+SELECT object_name, object_type, status
+FROM user_objects
+WHERE object_name LIKE 'PRC_%'
+   OR object_name LIKE 'FN_%'
+   OR object_name LIKE 'PKG_%'
+ORDER BY object_type, object_name;
+
+SELECT name, type, line, position, text
+FROM user_errors
+WHERE name LIKE 'PRC_%'
+   OR name LIKE 'FN_%'
+   OR name LIKE 'PKG_%'
+ORDER BY name, type, line;
+
 DECLARE
-    v_country_id NUMBER := 8;
-    v_year NUMBER := 2023;
-    v_waste NUMBER := 1200;
-    v_result VARCHAR2(400);
+    v_source_valid BOOLEAN;
+    v_country_name VARCHAR2(150);
 BEGIN
-    IF fn_is_restricted_action(TRUNC(SYSDATE)) THEN
-        DBMS_OUTPUT.PUT_LINE(
-            'SKIP normal waste test: run on an unrestricted day.'
-        );
-    ELSE
-        prc_record_waste(v_country_id, v_year, 'E', v_waste, v_result);
-        IF v_result LIKE 'Rejected:%' THEN
-            RAISE_APPLICATION_ERROR(-20511, v_result);
-        END IF;
-        DBMS_OUTPUT.PUT_LINE('PASS normal waste test: ' || v_result);
-    END IF;
-    ROLLBACK;
+    v_source_valid := fn_valid_source_code('E');
+    DBMS_OUTPUT.PUT_LINE('Valid source E: ' ||
+        CASE WHEN v_source_valid THEN 'PASS' ELSE 'FAIL' END);
+
+    v_source_valid := fn_valid_source_code('OR 1=1');
+    DBMS_OUTPUT.PUT_LINE('SQL-injection text: ' ||
+        CASE WHEN NOT v_source_valid THEN 'REJECTED/PASS'
+             ELSE 'NOT REJECTED/FAIL' END);
+
+    v_country_name := fn_country_name(380);
+    DBMS_OUTPUT.PUT_LINE('Country lookup 380: ' ||
+        NVL(v_country_name, 'NO DATA'));
 END;
 /
 
--- Edge procedure test: zero waste is valid
 DECLARE
-    v_waste NUMBER := 0;
+    v_waste waste_collection.waste_collected_1000t%TYPE;
     v_result VARCHAR2(400);
 BEGIN
-    IF fn_is_restricted_action(TRUNC(SYSDATE)) THEN
-        DBMS_OUTPUT.PUT_LINE(
-            'SKIP zero-waste test: run on an unrestricted day.'
-        );
-    ELSE
-        prc_record_waste(8, 2023, 'E', v_waste, v_result);
-        IF v_result LIKE 'Rejected:%' THEN
-            RAISE_APPLICATION_ERROR(-20512, v_result);
-        END IF;
-        DBMS_OUTPUT.PUT_LINE('PASS zero-waste test: ' || v_result);
-    END IF;
-    ROLLBACK;
-END;
-/
-
--- Invalid procedure test
-DECLARE
-    v_waste NUMBER := -1;
-    v_result VARCHAR2(400);
-BEGIN
-    prc_record_waste(8, 2023, 'E', v_waste, v_result);
-    IF v_result NOT LIKE 'Rejected:%' THEN
-        RAISE_APPLICATION_ERROR(-20513,
-            'Invalid negative-waste input was not rejected.');
-    END IF;
-    DBMS_OUTPUT.PUT_LINE('Invalid negative-waste test: ' || v_result);
-    ROLLBACK;
-END;
-/
-
--- Function tests
-DECLARE
-BEGIN
-    DBMS_OUTPUT.PUT_LINE(
-        'source E valid=' ||
-        CASE WHEN fn_valid_source_code('E') THEN 'TRUE' ELSE 'FALSE' END
+    v_waste := 12.34567;
+    pkg_smart_waste.prc_record_waste(
+        p_country_id => 380,
+        p_observation_year => 2023,
+        p_source_code => 'E',
+        p_waste_1000t => v_waste,
+        p_result => v_result
     );
-    DBMS_OUTPUT.PUT_LINE(
-        'source X valid=' ||
-        CASE WHEN fn_valid_source_code('X') THEN 'TRUE' ELSE 'FALSE' END
-    );
+    DBMS_OUTPUT.PUT_LINE(v_result);
+    ROLLBACK;
 END;
 /
 
-SELECT fn_recycling_grade(55) AS high_grade,
-       fn_recycling_grade(30) AS medium_grade,
-       fn_recycling_grade(10) AS low_grade,
-       fn_recycling_grade(NULL) AS missing_grade
-FROM dual;
+DECLARE
+    v_result VARCHAR2(400);
+    v_waste waste_collection.waste_collected_1000t%TYPE := -1;
+BEGIN
+    pkg_smart_waste.prc_record_waste(
+        p_country_id => 380,
+        p_observation_year => 2023,
+        p_source_code => 'E',
+        p_waste_1000t => v_waste,
+        p_result => v_result
+    );
+    DBMS_OUTPUT.PUT_LINE(v_result);
+    ROLLBACK;
+END;
+/

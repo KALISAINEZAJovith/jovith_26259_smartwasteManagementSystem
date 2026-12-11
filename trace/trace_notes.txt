@@ -1,11 +1,27 @@
-Transaction 1: allowed read/report transaction
-Transaction 2: denied weekday INSERT or UPDATE transaction
+Transaction 1: allowed report/read transaction
+SQL:
+ALTER SESSION SET SQL_TRACE=TRUE;
+SELECT COUNT(*) AS report_row_count
+FROM vw_country_waste_report
+WHERE observation_year = 2023;
+ALTER SESSION SET SQL_TRACE=FALSE;
 
-Capture SQL_TRACE or ALTER SESSION SET SQL_TRACE=TRUE for both, format with TKPROF,
-and replace this file with the two .trc and .txt artifacts.
+Transaction 2: denied write transaction
+Use this on a weekday or upcoming-month holiday:
+ALTER SESSION SET SQL_TRACE=TRUE;
+UPDATE country_year
+SET population_1000 = population_1000
+WHERE country_id = 380
+  AND observation_year = 2023;
+ALTER SESSION SET SQL_TRACE=FALSE;
 
-Required evidence:
-- parse counts and elapsed times
-- execute counts and elapsed times
-- fetch counts and elapsed times
-- application conclusion and planned improvement
+Format both raw trace files on the database host:
+tkprof <raw_trace_1.trc> transaction_1_tkprof.txt
+tkprof <raw_trace_2.trc> transaction_2_tkprof.txt
+
+Live PDB evidence:
+- PDB: C_26259_JOVITH_SMARTWASTE_DB
+- User: JOVITH_ADMIN
+- Live report test: 90 rows returned for observation_year=2023
+- Live audit evidence includes ALLOWED UPDATE audit_id 20 and DENIED weekday UPDATE audit rows
+- Oracle project objects were checked and no PL/SQL compile errors were reported

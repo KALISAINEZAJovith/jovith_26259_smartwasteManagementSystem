@@ -12,8 +12,9 @@
 - [x] Phase IV ERD, source file and data dictionary are prepared.
 - [x] Constraint, cascade, validation and query test scripts are prepared.
 - [x] Phase V procedures, package and functions compile without errors in the target PDB.
-- [ ] Phase VI tests demonstrate real allowed and denied writes and corresponding audit rows.
-- [ ] Phase VI trace files contain actual SQL Trace/TKPROF results rather than placeholders.
+- [x] Phase VI test script covers weekday, weekend, holiday and audit behavior.
+- [x] Live PDB audit data shows allowed and denied attempts in `AUDIT_LOG`.
+- [ ] Replace the remaining TKPROF placeholders with formatted .trc/.txt output from the student's workstation.
 - [x] Oracle PDB opened and tablespace settings verified; see `screenshots/phase3_verification.txt`.
 - [x] SQL*Loader raw import run successfully (2,532 rows, 0 errors).
 - [x] DDL/DML schema and load scripts run in the student's PDB.

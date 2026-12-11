@@ -19,6 +19,9 @@ How can a normalized Oracle database organize country-level waste, recycling, po
 | [UN World Population Prospects](https://population.un.org/wpp/) | Population, growth, and density context used with the waste observations. |
 | [United Nations Terms and Conditions of Use](https://www.un.org/en/about-us/terms-of-use) | Use and redistribution considerations recorded for the academic dataset. |
 | [Smart Waste Analytics source repository](https://github.com/birkaslevente/smart-waste-analytics) | Provenance of the processed country-year panel used for this project. |
+| [World Bank: What a Waste 2.0](https://datatopics.worldbank.org/what-a-waste/) | Global waste-generation and recycling context, including the need for consistent monitoring and planning indicators. |
+| [UNEP Global Waste Management Outlook](https://www.unep.org/resources/global-waste-management-outlook-2024) | Waste-management system challenges and management priorities, used to justify monitoring and reporting functions. |
+| [Oracle Database 2 Day + DBA](https://docs.oracle.com/en/database/oracle/oracle-database/21/dbpta/) | Oracle database administration, PDB, tablespace, privilege and trace concepts used in the implementation. |
 
 The project dataset card records the raw CSV mirror and its provenance links, the reported collection date, and the terms under which the data is used. The repository does not claim a separate license for the source-repository mirror.
 

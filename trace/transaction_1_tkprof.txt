@@ -1,8 +1,15 @@
-TKPROF evidence pending database execution.
+This file requires replacement with TKPROF output from the actual raw .trc file.
 
-Run:
+Live test recorded:
+PDB C_26259_JOVITH_SMARTWASTE_DB
+User JOVITH_ADMIN
+SQL: SELECT COUNT(*) FROM vw_country_waste_report WHERE observation_year=2023
+Result: 90 rows
+
+Capture command:
 ALTER SESSION SET SQL_TRACE=TRUE;
-SELECT * FROM vw_country_waste_report WHERE observation_year=2023;
+SELECT COUNT(*) FROM vw_country_waste_report WHERE observation_year=2023;
 ALTER SESSION SET SQL_TRACE=FALSE;
 
-Format the resulting trace file with TKPROF and replace this placeholder.
+TKPROF command on the Oracle host:
+tkprof <raw_trace_file.trc> transaction_1_tkprof.txt

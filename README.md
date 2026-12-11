@@ -126,6 +126,8 @@ PL/SQL will support scheduled waste-threshold alerts, constraint exception testi
 
 **Phase VI report:** [docs/phase6_report.pdf](docs/phase6_report.pdf)
 
+**Live PDB verification:** Oracle 21c PDB `C_26259_JOVITH_SMARTWASTE_DB`, session user `JOVITH_ADMIN`, with AUTOCOMMIT off and zero PL/SQL compile errors. Live audit evidence includes allowed weekend updates and denied weekday updates in `AUDIT_LOG`.
+
 ## Phase VII – Documentation, Innovation and Presentation
 
 **Innovation:** [innovation/](innovation/) contains the scheduled waste-monitor procedure and setup documentation.
