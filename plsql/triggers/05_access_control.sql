@@ -25,5 +25,5 @@ GRANT SELECT ON audit_log TO swm_auditor;
 GRANT SELECT ON holidays TO swm_auditor;
 
 -- Create a separate demo account only after replacing the placeholder password:
--- CREATE USER swm_readonly IDENTIFIED BY "<your_password>";
+-- CREATE USER swm_readonly IDENTIFIED BY "12345678";
 -- GRANT CREATE SESSION, swm_reader TO swm_readonly;
